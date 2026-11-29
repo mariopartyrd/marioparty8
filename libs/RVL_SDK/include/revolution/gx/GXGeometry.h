@@ -30,6 +30,11 @@ static inline void GXEnd(void) {
 
 }
 
+static inline void GXSetTexCoordGen(GXTexCoordID id, GXTexGenType type,
+                             GXTexGenSrc src, u32 texMtxIdx) {
+    GXSetTexCoordGen2(id, type, src, texMtxIdx, FALSE, GX_PTIDENTITY);
+}
+
 void __GXSetSUTexRegs(void);
 void __GXSetVCD(void);
 void __GXSetVAT(void);

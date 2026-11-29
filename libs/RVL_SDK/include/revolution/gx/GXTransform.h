@@ -24,7 +24,7 @@ void GXLoadTexMtxImm(const f32 mtx[][4], u32 id, GXTexMtxType type);
 void GXLoadTexMtxIndx(u16 mtx_indx, u32 id, GXTexMtxType type);
 
 void GXSetViewport(f32, f32, f32, f32, f32, f32);
-
+void GXSetViewportJitter(f32 ox, f32 oy, f32 sx, f32 sy, f32 near, f32 far, u32 nextField);
 void GXSetZScaleOffset(f32, f32);
 
 void GXSetScissor(u32, u32, u32, u32);

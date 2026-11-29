@@ -10,6 +10,9 @@ extern "C" {
 
 #define OSHalt(msg) OSPanic(__FILE__, __LINE__, msg)
 
+typedef s64 OSTime;
+typedef u32 OSTick;
+
 #ifdef __MWERKS__
 u32 __OSBusClock : (0x8000 << 16 | 0x00F8);
 u32 __MEM2End : (0x8000 << 16 | 0x3128);
@@ -66,6 +69,22 @@ void OSSetSoundMode(u32 mode);
 u32 OSGetConsoleType(void);
 
 void OSRegisterVersion(const char*);
+
+typedef struct OSStopwatch {
+	char* name;
+	OSTime total;
+	u32 hits;
+	OSTime min;
+	OSTime max;
+	OSTime last;
+} OSStopwatch;
+
+void OSInitStopwatch(OSStopwatch* sw, char* name);
+void OSStartStopwatch(OSStopwatch* sw);
+void OSStopStopwatch(OSStopwatch* sw);
+OSTime OSCheckStopwatch(OSStopwatch* sw);
+void OSResetStopwatch(OSStopwatch* sw);
+void OSDumpStopwatch(OSStopwatch* sw);
 
 void OSReport(const char*, ...);
 void OSVReport(const char*, va_list);
