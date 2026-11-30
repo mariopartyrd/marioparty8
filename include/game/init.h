@@ -5,5 +5,6 @@
 
 extern MEMHeapHandle currentHeapHandleMEM1;
 extern MEMHeapHandle currentHeapHandleMEM2;
+extern GXRenderModeObj *RenderMode;
 
 #endif

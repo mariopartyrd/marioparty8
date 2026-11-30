@@ -96,6 +96,8 @@ void C_MTXLightOrtho(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, 
 /* SMG1 uses the paired single versions of matrix / vector operations */
 #define VECNormalize PSVECNormalize
 #define VECMag PSVECMag
+#define MTXOrtho C_MTXOrtho
+#define MTXIdentity PSMTXIdentity
 
 #ifdef __cplusplus
 }
