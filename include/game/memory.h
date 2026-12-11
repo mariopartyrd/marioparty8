@@ -3,6 +3,8 @@
 
 #include <revolution/types.h>
 
+#define HuRestMemGet(heap) (HuMemHeapSizeGet((heap))-HuMemUsedMallocSizeGet((heap)))
+
 #define HU_MEMNUM_OVL 0x10000000
 
 

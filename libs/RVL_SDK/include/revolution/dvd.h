@@ -205,6 +205,11 @@ typedef struct DVDDriveInfo DVDDriveInfo;
 #define DVD_STATE_RETRY 11
 #define DVD_STATE_NO_INPUT 12
 
+#define DVD_RESULT_GOOD 0
+#define DVD_RESULT_FATAL_ERROR -1
+#define DVD_RESULT_IGNORED -2
+#define DVD_RESULT_CANCELED -3
+
 void DVDInit(void);
 BOOL DVDOpen(const char*, DVDFileInfo*);
 BOOL DVDFastOpen(s32, DVDFileInfo*);
@@ -297,6 +302,15 @@ void __DVDResetWithNoSpinup(void);
 
 s32 DVDGetDriveStatus(void);
 
+#define DVDReadAsync(fileInfo, addr, length, offset, callback)  \
+    DVDReadAsyncPrio((fileInfo), (addr), (length), (offset), (callback), 2)
+
+#define DVDRead(fileInfo, addr, length, offset) \
+    DVDReadPrio((fileInfo), (addr), (length), (offset), 2)
+
+#define DVDSeekAsync(fileInfo, offset, callback)    \
+    DVDSeekAsyncPrio((fileInfo), (offset), (callback), 2)
+  
 #define DVD_RESETCOVER_TIMELAG_TICKS2 OSMillisecondsToTicks(100)
 
 #ifdef __cplusplus
