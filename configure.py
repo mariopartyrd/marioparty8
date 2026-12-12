@@ -212,6 +212,7 @@ cflags_game = [
     "-i libs/RVLFaceLib/include",
     "-i libs/RVL_SDK/include",
     "-i libs/Runtime/include",
+    "-i libs/zlib/include",
 ]
 
 # REL flags
@@ -281,9 +282,9 @@ config.libs = [
             Object(NonMatching, "game/objmain.c"),
             Object(NonMatching, "game/main.c"),
             Object(NonMatching, "game/pad.c"),
-            Object(NonMatching, "game/dvd.c"),
-            Object(NonMatching, "game/data.c"),
-            Object(NonMatching, "game/decode.c"),
+            Object(Matching, "game/dvd.c"),
+            Object(Matching, "game/data.c"),
+            Object(Matching, "game/decode.c"),
             Object(NonMatching, "game/font.c"),
             Object(NonMatching, "game/init.c"),
             Object(Matching, "game/jmp.c"),
