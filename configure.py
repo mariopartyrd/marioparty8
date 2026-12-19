@@ -286,7 +286,7 @@ config.libs = [
             Object(Matching, "game/data.c"),
             Object(Matching, "game/decode.c"),
             Object(NonMatching, "game/font.c"),
-            Object(NonMatching, "game/init.c"),
+            Object(Matching, "game/init.c"),
             Object(Matching, "game/jmp.c"),
             Object(Matching, "game/malloc.c"),
             Object(Matching, "game/memory.c"),

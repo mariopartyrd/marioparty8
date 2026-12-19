@@ -18,6 +18,7 @@ f32 GXGetYScaleFactor(u16, u16);
 u32 GXSetDispCopyYScale(f32);
 void GXSetCopyClear(GXColor, u32);
 void GXSetCopyFilter(GXBool, const u8[12][2], GXBool, const u8[7]);
+void GXAdjustForOverscan(GXRenderModeObj *rmode1, GXRenderModeObj *rmode2, u16 x, u16 y);
 void GXSetDispCopyGamma(GXGamma);
 void GXCopyDisp(void*, GXBool);
 void GXCopyTex(void*, GXBool);
@@ -25,7 +26,10 @@ void GXClearBoundingBox(void);
 
 extern GXRenderModeObj GXNtsc480IntDf;
 extern GXRenderModeObj GXNtsc480Int;
+extern GXRenderModeObj GXNtsc480Prog;
+
 extern GXRenderModeObj GXMpal480IntDf;
+
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXEurgb60Hz480IntDf;
 
