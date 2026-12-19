@@ -59,6 +59,10 @@ void MEMFreeToExpHeap(MEMHeapHandle, void*);
 u32 MEMGetAllocatableSizeForExpHeapEx(MEMHeapHandle, int);
 u32 MEMGetTotalFreeSizeForExpHeap(MEMHeapHandle);
 
+static inline void *MEMAllocFromExpHeap(MEMHeapHandle handle, u32 size)
+{
+	return MEMAllocFromExpHeapEx(handle, size, 4);
+}
 #ifdef __cplusplus
 }
 #endif
