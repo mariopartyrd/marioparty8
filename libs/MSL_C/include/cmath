@@ -62,7 +62,7 @@ int __float_epsilon[];
 
 #define FLT_EPSILON 1.1920929e-7f
 
-#define M_PI 3.14159265358979323846f
+#define M_PI 3.141592653589793
 #define M_SQRT3 1.73205f
 
 #define FP_SNAN 0
@@ -99,6 +99,16 @@ int __fpclassifyl(long double __value);
 
 #define DEG_TO_RAD(degrees) (degrees * (M_PI / 180.0f))
 #define RAD_TO_DEG(radians) (radians * (180.0f / M_PI))
+
+static inline float sqrtf(float x)
+{
+	return sqrt(x);
+}
+
+static inline float acosf(float x)
+{
+	return acos(x);
+}
 
 #define fpclassify(x)                                                                                                                                \
     ((sizeof(x) == sizeof(float))  ? __fpclassifyf((float)(x)) :                                                                                     \
