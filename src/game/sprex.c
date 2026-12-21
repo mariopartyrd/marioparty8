@@ -334,7 +334,7 @@ static void SprExTexLoad(ANIMBMP *bmp, s16 texMapId, GXTexWrapMode wrapS, GXTexW
 void HuSprExFinish(HUSPRITE *sp)
 {
     ANIMEX_DATA *animEx;
-    s32 loop;
+    BOOL loop;
     float start;
     float end;
     float dir;
@@ -351,17 +351,17 @@ void HuSprExFinish(HUSPRITE *sp)
         } else {
             end = HuSprExMaxTimeGet(sp, sp->bank);
         }
-        loop = (sp->attr & HUSPR_ATTR_LOOP) ? 0 : 1;
+        loop = (sp->attr & HUSPR_ATTR_LOOP) ? FALSE : TRUE;
         dir = (sp->attr & HUSPR_ATTR_REVERSE) ? -1.0f : 1.0f;
         sp->time += minimumVcount * (dir * sp->speed);
         if (sp->time < start) {
-            if (loop == 0) {
+            if (loop == FALSE) {
                 sp->time = start;
             } else {
                 sp->time = end + (sp->time - start);
             }
         } else if (sp->time > end - sp->speed) {
-            if (loop == 0) {
+            if (loop == FALSE) {
                 sp->time = end;
             } else {
                 sp->time = start + (sp->time - end);
@@ -377,8 +377,8 @@ static void SprExMotionExec(HUSPRITE *sp, float time)
 {
     ANIMEX_DATA *animEx;
     ANIMEX_TRACK *track;
-    ANIMEX_XFORM *obj;
-    ANIMEX_IMAGE *layer;
+    ANIMEX_XFORM *xform;
+    ANIMEX_IMAGE *image;
     float *dst;
     s32 i;
 
@@ -386,33 +386,33 @@ static void SprExMotionExec(HUSPRITE *sp, float time)
     track = animEx->track;
     for(i = 0; i < animEx->trackCnt; i++, track++) {
         if (track->type == ANIMEX_OBJ_XFORM) {
-            obj = &animEx->xformObj[track->target];
+            xform = &animEx->xformObj[track->target];
             switch (track->param) {
-                case 0:
-                    if (track->channel == 4) {
-                        dst = &obj->pos.x;
-                    } else if (track->channel == 5) {
-                        dst = &obj->pos.y;
+                case ANIMEX_TRACK_POS:
+                    if (track->channel == ANIMEX_CHANNEL_X) {
+                        dst = &xform->pos.x;
+                    } else if (track->channel == ANIMEX_CHANNEL_Y) {
+                        dst = &xform->pos.y;
                     } else {
-                        dst = &obj->pos.z;
+                        dst = &xform->pos.z;
                     }
                     break;
-                case 1:
-                    if (track->channel == 4) {
-                        dst = &obj->rot.x;
-                    } else if (track->channel == 5) {
-                        dst = &obj->rot.y;
+                case ANIMEX_TRACK_ROT:
+                    if (track->channel == ANIMEX_CHANNEL_X) {
+                        dst = &xform->rot.x;
+                    } else if (track->channel == ANIMEX_CHANNEL_Y) {
+                        dst = &xform->rot.y;
                     } else {
-                        dst = &obj->rot.z;
+                        dst = &xform->rot.z;
                     }
                     break;
-                case 2:
-                    if (track->channel == 4) {
-                        dst = &obj->scale.x;
-                    } else if (track->channel == 5) {
-                        dst = &obj->scale.y;
+                case ANIMEX_TRACK_SCALE:
+                    if (track->channel == ANIMEX_CHANNEL_X) {
+                        dst = &xform->scale.x;
+                    } else if (track->channel == ANIMEX_CHANNEL_Y) {
+                        dst = &xform->scale.y;
                     } else {
-                        dst = &obj->scale.z;
+                        dst = &xform->scale.z;
                     }
                     break;
                 default:
@@ -423,16 +423,16 @@ static void SprExMotionExec(HUSPRITE *sp, float time)
                 continue;
             }
         } else if (track->type == ANIMEX_OBJ_IMAGE) {
-            layer = &animEx->imageObj[track->target];
-            if (track->param == 3) {
-                if (track->channel == 7) {
-                    dst = &layer->color[0];
-                } else if (track->channel == 8) {
-                    dst = &layer->color[1];
-                } else if (track->channel == 9) {
-                    dst = &layer->color[2];
+            image = &animEx->imageObj[track->target];
+            if (track->param == ANIMEX_TRACK_COLOR) {
+                if (track->channel == ANIMEX_CHANNEL_R) {
+                    dst = &image->color[0];
+                } else if (track->channel == ANIMEX_CHANNEL_G) {
+                    dst = &image->color[1];
+                } else if (track->channel == ANIMEX_CHANNEL_B) {
+                    dst = &image->color[2];
                 } else {
-                    dst = &layer->color[3];
+                    dst = &image->color[3];
                 }
                 *dst = SampleAnimEx(time, track->keyNum, track->key);
                 if (*dst < 0.003921569f) {
