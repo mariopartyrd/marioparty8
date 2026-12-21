@@ -50,6 +50,7 @@ void PSMTXCopy(const Mtx, Mtx);
 void PSMTXConcat(const Mtx, const Mtx, Mtx);
 void PSMTXMultVecSR(const Mtx, const Vec*, Vec*);
 void PSMTXMultVecArraySR(const Mtx, const Vec*, Vec*, u32);
+void PSMTXMultVecArray(const Mtx, const Vec*, Vec*, u32);
 
 u32 PSMTXInverse(const Mtx, Mtx);
 
@@ -93,11 +94,21 @@ f32 PSVECDistance(const Vec*, const Vec*);
 void C_MTXLightPerspective(Mtx m, f32 fovY, f32 aspect, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 void C_MTXLightOrtho(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
 
+
+#define MTXDegToRad(a) ((a)*0.01745329252f)
+#define MTXRadToDeg(a) ((a)*57.29577951f)
+
 /* SMG1 uses the paired single versions of matrix / vector operations */
 #define VECNormalize PSVECNormalize
 #define VECMag PSVECMag
 #define MTXOrtho C_MTXOrtho
 #define MTXIdentity PSMTXIdentity
+#define MTXTrans PSMTXTrans
+#define MTXConcat PSMTXConcat
+#define MTXScale PSMTXScale
+#define MTXMultVecArray PSMTXMultVecArray
+#define MTXCopy PSMTXCopy
+#define MTXRotAxisDeg(m, axis, deg) PSMTXRotAxisRad(m, axis, MTXDegToRad(deg))
 
 #ifdef __cplusplus
 }

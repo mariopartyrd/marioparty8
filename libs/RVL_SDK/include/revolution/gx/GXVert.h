@@ -79,6 +79,11 @@ __GXCDEFX(GXNormal1x8, 1, u8)
 __GXCDEFX(GXColor1x8, 1, u8)
 __GXCDEFX(GXTexCoord1x8, 1, u8)
 
+__GXCDEFX(GXPosition1x16, 1, u16)
+__GXCDEFX(GXNormal1x16, 1, u16)
+__GXCDEFX(GXColor1x16, 1, u16)
+__GXCDEFX(GXTexCoord1x16, 1, u16)
+
 #ifdef __cplusplus
 }
 #endif
