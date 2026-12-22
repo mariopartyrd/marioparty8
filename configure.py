@@ -281,7 +281,7 @@ config.libs = [
         "objects": [
             Object(NonMatching, "game/objmain.c"),
             Object(NonMatching, "game/main.c"),
-            Object(NonMatching, "game/pad.c"),
+            Object(Equivalent, "game/pad.c"),
             Object(Matching, "game/dvd.c"),
             Object(Matching, "game/data.c"),
             Object(Matching, "game/decode.c"),
@@ -310,7 +310,7 @@ config.libs = [
             Object(NonMatching, "game/audioman.cpp"),
             Object(NonMatching, "game/EnvelopeExec.c"),
             Object(NonMatching, "game/esprite.c"),
-            Object(NonMatching, "game/ovllist.c"),
+            Object(Matching, "game/ovllist.c"),
             Object(NonMatching, "game/ClusterExec.c"),
             Object(NonMatching, "game/ShapeExec.c"),
             Object(NonMatching, "game/wipe.c"),
